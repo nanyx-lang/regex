@@ -2,6 +2,8 @@ package = (
   name = "nanyx.regex"
   version = "0.1.5"
   repository = "nanyx-lang/regex"
+  description = "Regular expressions that take linear time"
+  license = "MIT"
   nanyx = "0.70"
   sources = ["src/**/*.nyx"]
 )
