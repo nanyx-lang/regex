@@ -1,1 +1,5 @@
 crash: The regex '(\d+' is wrong at column 1: There is no ')' to close this '('
+  crash (prelude.nyx:18)
+  regexOrCrash (regex.nyx:322)
+  __pattern_AP_7Matchesp (regex.nyx:332)
+  <top level> (matches-given-a-pattern-that-is-wrong-crashes-with-what-regex-parse-says.nyx:7)
