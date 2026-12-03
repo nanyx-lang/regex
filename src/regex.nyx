@@ -196,21 +196,21 @@ type Piece = #text(string) | #number(int) | #name(string)
 
 --| The pieces of the replacement `with`.
 def templateOf: string -> list(Piece) = { with ->
-  def bytes = string.slice(with, 0, string.length(with))
+  def bytes = string.toUtf8(with)
   list.reverse(piecesFrom(with, bytes, 0, 0, []))
 }
 
 --| The byte of `bytes` at `i`, or -1 past the end.
-def byteOf: StringSlice, int -> int = { bytes, i ->
-  match StringSlice.byteAt(bytes, i)
-    | #some(b) -> b
-    | #none -> -1
+def byteOf: Array(U8), int -> int = { bytes, i ->
+  match array.at(bytes, i)
+    | #some(b) -> U8.toInt(b)
+    | #notFound -> -1
 }
 
 --| The pieces of `with` from byte `i` on, the text from byte `start` not yet in a piece, in front
   of `done`, last first.
 def piecesFrom
-  : string, StringSlice, int, int, list(Piece) -> list(Piece)
+  : string, Array(U8), int, int, list(Piece) -> list(Piece)
   = { with, bytes, start, i, done ->
     def b = byteOf(bytes, i)
 
@@ -265,13 +265,13 @@ def piecesFrom
   }
 
 --| The byte of the first `}` at or after `i`, or -1.
-def closingBrace: StringSlice, int -> int = { bytes, i ->
+def closingBrace: Array(U8), int -> int = { bytes, i ->
   def b = byteOf(bytes, i)
   if b < 0 then -1 else if b == 125 then i else closingBrace(bytes, i + 1)
 }
 
 --| The byte after the run of decimal digits from `i`.
-def digitsEnd: StringSlice, int -> int = { bytes, i ->
+def digitsEnd: Array(U8), int -> int = { bytes, i ->
   def b = byteOf(bytes, i)
   if b >= 48 and b <= 57 then digitsEnd(bytes, i + 1) else i
 }
